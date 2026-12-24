@@ -1,0 +1,9 @@
+<!-- A keyed row that holds a component and an input of its own. -->
+<li class="edge-card">
+    <b class="edge-card-name">{pp.props.item.name}</b>
+    <x-edge-counter-box></x-edge-counter-box>
+    <input class="edge-card-note" value="{note}" oninput="setNote(event.target.value)">
+    <script>
+        const [note, setNote] = pp.state("");
+    </script>
+</li>

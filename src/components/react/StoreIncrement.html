@@ -1,0 +1,7 @@
+<!-- A sibling of StoreCount: both read one context value that carries an updater. -->
+<button type="button" class="rx-store-inc" onclick="store.increment()">
+    +
+    <script>
+        const store = pp.context(globalThis.RxStore);
+    </script>
+</button>

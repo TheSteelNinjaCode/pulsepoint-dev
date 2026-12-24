@@ -1,0 +1,6 @@
+<!-- A controlled <select> whose options are a loop the page changes. -->
+<select class="edge-size" value="{pp.props.value}" onchange="pp.props.onChange(event.target.value)">
+    <template pp-for="s in pp.props.sizes">
+        <option key="{s}" value="{s}">{s.toUpperCase()}</option>
+    </template>
+</select>

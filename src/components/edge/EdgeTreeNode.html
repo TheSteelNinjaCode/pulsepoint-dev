@@ -1,0 +1,12 @@
+<!-- A component that writes itself: how deep it goes is the data's to say. -->
+<li class="edge-node">
+    <button type="button" class="edge-node-name" onclick="setOpen(!open)">{pp.props.node.name}{open ? "" : " (closed)"}</button>
+    <ul hidden="{!open}">
+        <template pp-for="child in pp.props.node.children">
+            <x-edge-tree-node key="{child.name}" node="{child}"></x-edge-tree-node>
+        </template>
+    </ul>
+    <script>
+        const [open, setOpen] = pp.state(true);
+    </script>
+</li>

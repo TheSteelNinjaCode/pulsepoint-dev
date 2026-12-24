@@ -1,0 +1,37 @@
+<!-- React lists and keys. Live tests: "/react/lists" in public/live-tests.js. -->
+<section id="rx-lists">
+    <h1>Lists &amp; keys</h1>
+
+    <button type="button" id="rx-todos-reverse" onclick="setTodos([...todos].reverse())">reverse</button>
+    <ul id="rx-todos">
+        <template pp-for="todo in todos">
+            <x-todo-row key="{todo.id}" label="{todo.label}"
+                        on-remove="{() => setTodos(todos.filter((t) => t.id !== todo.id))}"></x-todo-row>
+        </template>
+    </ul>
+
+    <button type="button" id="rx-table-reverse" onclick="setNames([...names].reverse())">reverse</button>
+    <table id="rx-table">
+        <tbody>
+            <template pp-for="name in names">
+                <x-table-row key="{name}" name="{name}"
+                             pp-ref="{(el) => { if (el) rowEls.current[name] = el; else delete rowEls.current[name]; }}"></x-table-row>
+            </template>
+        </tbody>
+    </table>
+    <!-- A callback ref on each row's tag: the root its component renders. -->
+    <button type="button" id="rx-table-refs" onclick="setSeen(Object.keys(rowEls.current).sort().map((key) => key + ':' + rowEls.current[key].localName).join(' '))">rows held</button>
+    <output id="rx-table-seen">{seen}</output>
+
+    <script>
+        const [todos, setTodos] = pp.state([
+            { id: 1, label: "one" },
+            { id: 2, label: "two" },
+            { id: 3, label: "three" },
+            { id: 4, label: "four" },
+        ]);
+        const [names, setNames] = pp.state(["a", "b", "c"]);
+        const rowEls = pp.ref({});
+        const [seen, setSeen] = pp.state("");
+    </script>
+</section>

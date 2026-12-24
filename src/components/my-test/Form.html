@@ -1,0 +1,16 @@
+<form onsubmit="handleSubmit(event)">
+    <input type="text" value="{userName}" oninput="(e) => setUserName(e.target.value)" />
+
+    <button type="submit">Submit</button>
+
+    <script>
+        const [userName, setUserName] = pp.state(pp.props.userName ?? "Guest");
+        console.log("userName", userName);
+
+        function handleSubmit(e) {
+            e.preventDefault();
+            console.log("Event", e);
+            console.log('Form submitted with userName:', userName);
+        }
+    </script>
+</form>

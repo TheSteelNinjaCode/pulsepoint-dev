@@ -1,0 +1,12 @@
+<!-- A wrapper with state of its own that hands its children to Panel. In a
+     page loop, the children carry the loop variable; re-rendering the wrapper
+     must not roll them back to an older copy. -->
+<div class="rx-tile">
+    <button type="button" class="rx-tile-inc" onclick="setClicks(clicks + 1)">{clicks}</button>
+    <x-panel title="{pp.props.title}">
+        <slot />
+    </x-panel>
+    <script>
+        const [clicks, setClicks] = pp.state(0);
+    </script>
+</div>

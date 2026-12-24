@@ -1,0 +1,9 @@
+<!-- Shows its children only while open, with nothing of its own around them:
+     the loop's row is the <slot /> itself, React's {open && children}. -->
+<div class="edge-show">
+    <button type="button" class="edge-show-toggle" onclick="setOpen(!open)">{open ? "hide" : "show"}</button>
+    <template pp-for="x in open ? [1] : []"><slot>nothing to show</slot></template>
+    <script>
+        const [open, setOpen] = pp.state(true);
+    </script>
+</div>

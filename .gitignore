@@ -1,0 +1,9 @@
+node_modules/
+dist/
+coverage/
+public/js/
+*.log
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

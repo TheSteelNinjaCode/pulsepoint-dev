@@ -1,0 +1,22 @@
+<!-- A form control written as a component: a native <input> inside it. The
+     page's <form> submits it under the name the tag gives, validates it
+     against its min, resets it to its default value, and a <label> around
+     the tag labels it (its first labelable element, so the input comes
+     before the buttons), because the input is in the page's own DOM. -->
+<div class="ex-quantity">
+    <input type="number" class="ex-quantity-value" pp-ref="input" name="{pp.props.name}" min="{min}" />
+    <button type="button" class="ex-quantity-dec" onclick="step(-1)">-</button>
+    <button type="button" class="ex-quantity-inc" onclick="step(1)">+</button>
+    <script>
+        const start = pp.props.start ?? 0;
+        const min = pp.props.min ?? 0;
+        const input = pp.ref(null);
+        // HTML's own default value: what the form's reset returns the input to.
+        pp.layoutEffect(() => {
+            input.current.defaultValue = String(start);
+        }, [start]);
+        function step(by) {
+            input.current.value = String(Number(input.current.value) + by);
+        }
+    </script>
+</div>

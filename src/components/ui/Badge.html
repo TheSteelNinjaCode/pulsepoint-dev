@@ -1,0 +1,10 @@
+<!-- Root attributes are props, evaluated in the PARENT's scope, so the
+     component's own bindings go on elements inside the root. -->
+<span class="badge">
+    <span class="badge-label" data-tone="{tone}">
+        <slot />
+    </span>
+    <script>
+        const tone = pp.props.tone || "neutral";
+    </script>
+</span>

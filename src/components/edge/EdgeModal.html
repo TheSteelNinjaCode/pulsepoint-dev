@@ -1,0 +1,11 @@
+<!-- A native <dialog> whose children are components with controls. -->
+<dialog class="edge-modal" pp-ref="box" onclose="pp.props.onClose()">
+    <slot />
+    <script>
+        const box = pp.ref(null);
+        pp.effect(() => {
+            if (pp.props.open && !box.current.open) box.current.showModal();
+            if (!pp.props.open && box.current.open) box.current.close();
+        }, [pp.props.open]);
+    </script>
+</dialog>

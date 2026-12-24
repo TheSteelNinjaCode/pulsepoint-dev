@@ -1,0 +1,9 @@
+<!-- An error boundary around a subtree. -->
+<div class="edge-guard">
+    <p class="edge-guard-msg">{error ? "caught: " + error.message : "fine"}</p>
+    <button type="button" class="edge-guard-reset" onclick="reset()">reset</button>
+    <slot />
+    <script>
+        const [error, reset] = pp.errorBoundary();
+    </script>
+</div>

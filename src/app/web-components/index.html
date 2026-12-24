@@ -1,0 +1,14 @@
+<main>
+    <h1>Native Web Components</h1>
+    <p>Switch the fruit in PulsePoint, then pick it inside the native element.</p>
+    <button id="next-fruit" onclick="setIndex(1 - index)">Switch fruit</button>
+    <demo-picker selected-item="{fruits[index]}" onitem-change="setPicked(event.detail.name)">
+        <span>Available fruit: </span>
+    </demo-picker>
+    <p>Last pick: <output id="picked-fruit">{picked}</output></p>
+    <script>
+        const [index, setIndex] = pp.state(0);
+        const [picked, setPicked] = pp.state("None");
+        const fruits = [{ name: "Apple" }, { name: "Lime" }];
+    </script>
+</main>

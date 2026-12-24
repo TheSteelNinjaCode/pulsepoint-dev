@@ -1,0 +1,18 @@
+{
+  // Emits .d.ts files for the runtime core into types/ (`npm run types`).
+  // Only the runtime graph is included: tests and fixtures are not part of
+  // the shipped API.
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "rootDir": "ts",
+    "outDir": "types",
+    "declaration": true,
+    "emitDeclarationOnly": true,
+    "noEmit": false,
+    "stripInternal": true,
+    "noUnusedLocals": false,
+    "noUnusedParameters": false
+  },
+  "include": ["ts/pp-utilities.ts", "ts/main.ts"],
+  "exclude": ["node_modules", "ts/__tests__"]
+}

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+    <title>PulsePoint Live Tests</title>
+    <!-- A component's element is a custom element: until the runtime defines
+         its tag it is :not(:defined), and showing it then would flash its
+         unrendered markup. -->
+    <style>
+        :not(:defined) { visibility: hidden; }
+    </style>
+    <!-- Classic script: runs during parse, before the runtime boots, so the
+         first mount's warnings/errors and image requests are captured. -->
+    <script src="/live-tests.js"></script>
+    <script type="module" src="/ts/dev/demo-picker.ts"></script>
+    <!-- Live routes are plain HTML: compile their code from source. A
+         production page loads its server-compiled client registry instead. -->
+    <script type="module"
+            src="/ts/dev/install.ts"></script>
+    <!-- Boots the runtime from source. -->
+    <script type="module"
+            src="/ts/main.ts"></script>
+</head>
+
+<body>
+    <section id="pp-live-tests"></section>
+    <slot />
+</body>
+
+</html>

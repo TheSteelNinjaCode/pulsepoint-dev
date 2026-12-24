@@ -1,0 +1,6 @@
+<!-- Fragment component: two shapes inside the caller's <svg>. -->
+<circle class="shape-circle" cx="20" cy="20" r="{radius}" fill="#2563eb" onclick="setRadius(radius + 2)"></circle>
+<rect class="shape-rect" x="50" y="10" width="{radius}" height="20" fill="#16a34a"></rect>
+<script>
+    const [radius, setRadius] = pp.state(10);
+</script>

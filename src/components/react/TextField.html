@@ -1,0 +1,6 @@
+<!-- Controlled input: the value comes from the parent and every keystroke goes
+     back through a callback prop. The binding sits on the inner <input>, since
+     attributes on the root are the call site's props. -->
+<label class="rx-field">
+    <input type="text" value="{pp.props.value}" oninput="pp.props.onChange(event.target.value)" />
+</label>

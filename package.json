@@ -1,0 +1,34 @@
+{
+  "name": "pulsepoint",
+  "version": "1.0.0",
+  "description": "PulsePoint: reactivity for native HTML components (TypeScript browser runtime)",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage",
+    "typecheck": "tsc --noEmit && tsc -p types && tsc -p types/app && tsc -p types/app/tsconfig.scaffold.json",
+    "test:compiled": "tsx settings/test-compiled.ts",
+    "test:mangled": "vitest run --mode mangled",
+    "check": "npm run types && npm run typecheck && npm run check:app && npm run test && npm run test:compiled && npm run test:mangled",
+    "check:app": "tsx settings/check-app.ts",
+    "build": "vite build && vite build --mode min && npm run types",
+    "build:watch": "vite build --watch",
+    "types": "tsx settings/build-types.ts && tsx settings/build-app-types.ts",
+    "live": "vite --config settings/live.vite.config.ts",
+    "live:strict": "vite --config settings/live.vite.config.ts --mode strict",
+    "types:app": "tsx settings/build-app-types.ts"
+  },
+  "license": "ISC",
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@vitest/coverage-v8": "^5.1.2",
+    "jsdom": "^31.2.0",
+    "tailwind-merge": "^3.7.3",
+    "tsx": "^4.23.16",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.2",
+    "vitest": "^5.1.2"
+  }
+}

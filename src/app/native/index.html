@@ -1,0 +1,11 @@
+<main>
+    <h1>PulsePoint native counters</h1>
+    <p>Each counter has its own state. Rename the first one without losing its count.</p>
+    <x-native-counter label="{label}"></x-native-counter>
+    <x-native-counter label="Plums"></x-native-counter>
+    <p id="native-swatches"><x-swatch label="scoped"></x-swatch> <span class="swatch-text" id="native-swatch-beside">beside</span></p>
+    <button id="rename-counter" onclick="setLabel(label === 'Apples' ? 'Pears' : 'Apples')">Rename first counter</button>
+    <script>
+        const [label, setLabel] = pp.state("Apples");
+    </script>
+</main>

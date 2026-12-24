@@ -1,0 +1,5 @@
+<!-- A bar whose actions are a named slot, filled by a loop of the page's. -->
+<div class="edge-bar" data-filled="{pp.props.actions === true}">
+    <span class="edge-bar-title"><slot /></span>
+    <span class="edge-bar-actions"><slot name="actions">no actions</slot></span>
+</div>

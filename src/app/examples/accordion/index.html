@@ -1,0 +1,40 @@
+<!-- Children in a loop: each item's children read the row (`faq`) and the page's
+     state (`votes`), and call the page's handlers. The vote list is a loop whose
+     rows are two elements each.
+     Live tests: "/examples/accordion" in public/live-tests.js. -->
+<section id="ex-accordion">
+    <h1>Accordion</h1>
+
+    <button type="button" id="ex-acc-reverse" onclick="setFaqs([...faqs].reverse())">reverse</button>
+    <p id="ex-acc-total">{total} votes</p>
+
+    <div id="ex-acc-list">
+        <template pp-for="faq in faqs">
+            <x-accordion-item key="{faq.id}" title="{faq.question}" open="{faq.id === 1}">
+                <p class="ex-acc-answer">{faq.answer}</p>
+                <button type="button" class="ex-acc-vote" onclick="vote(faq.id)">helpful ({votes[faq.id] ?? 0})</button>
+            </x-accordion-item>
+        </template>
+    </div>
+
+    <!-- A row of two elements, kept by the key on its first, with a loop of its own. -->
+    <dl id="ex-acc-votes">
+        <template pp-for="faq in faqs">
+            <dt key="faq-{faq.id}">{faq.question}</dt>
+            <dd><span class="ex-acc-count">{votes[faq.id] ?? 0}</span> <template pp-for="n in marks(faq.id)"><i key="{n}" class="ex-acc-mark">+</i></template></dd>
+        </template>
+    </dl>
+
+    <script>
+        const [faqs, setFaqs] = pp.state([
+            { id: 1, question: "What is a component?", answer: "An HTML file, used as a tag." },
+            { id: 2, question: "Where does state live?", answer: "In the component that declares it." },
+            { id: 3, question: "Who owns children?", answer: "The component that wrote them." },
+        ]);
+        const [votes, setVotes] = pp.state({});
+
+        const total = Object.values(votes).reduce((sum, n) => sum + n, 0);
+        const vote = (id) => setVotes({ ...votes, [id]: (votes[id] ?? 0) + 1 });
+        const marks = (id) => Array.from({ length: votes[id] ?? 0 }, (_, n) => n);
+    </script>
+</section>

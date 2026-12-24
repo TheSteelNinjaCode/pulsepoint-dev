@@ -1,0 +1,15 @@
+<!-- A modal whose form is this component's own, around children its writer passes on:
+     what the page writes stands inside a <form> inside a <dialog> two components down. -->
+<section class="edge-sheet">
+    <x-edge-modal open="{pp.props.open}" on-close="{pp.props.onClose}">
+        <form method="dialog" class="edge-sheet-form">
+            <h3 class="edge-sheet-title">{pp.props.title} step {step}</h3>
+            <slot />
+            <button type="button" class="edge-sheet-next" onclick="setStep(step + 1)">next</button>
+            <button class="edge-sheet-close">close</button>
+        </form>
+    </x-edge-modal>
+    <script>
+        const [step, setStep] = pp.state(1);
+    </script>
+</section>

@@ -1,0 +1,13 @@
+<!-- A menu: a native popover in the component, the picked item in the page.
+     Live tests: "/examples/menu" in public/live-tests.js. -->
+<section id="ex-menu">
+    <h1>Menu</h1>
+
+    <x-menu label="Actions" items="{actions}" on-pick="{(action) => setPicked(action)}"></x-menu>
+    <p id="ex-menu-picked">{picked}</p>
+
+    <script>
+        const actions = ["Copy", "Rename", "Delete"];
+        const [picked, setPicked] = pp.state("Nothing picked");
+    </script>
+</section>

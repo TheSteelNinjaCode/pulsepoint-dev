@@ -1,0 +1,14 @@
+<article class="card">
+    <header class="card-header">
+        <h2 class="card-title">{heading}</h2>
+        <!-- Authored here, so {badgeText} resolves in the card's scope. -->
+        <x-badge tone="info">{badgeText}</x-badge>
+    </header>
+    <div class="card-body">
+        <slot />
+    </div>
+    <script>
+        const heading = pp.props.heading || "";
+        const badgeText = pp.props.badge || "new";
+    </script>
+</article>

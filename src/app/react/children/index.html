@@ -1,0 +1,46 @@
+<!-- React children (slots). Live tests: "/react/children" in public/live-tests.js. -->
+<section id="rx-children">
+    <h1>Children</h1>
+    <button type="button" id="rx-children-inc" onclick="setCount(count + 1)">count: {count}</button>
+
+    <div id="rx-pass"><x-passthrough>
+        <b id="rx-pass-kid">{count}</b>
+    </x-passthrough></div>
+
+    <div id="rx-titled"><x-titled-passthrough title="T">
+        <b id="rx-titled-kid">{count}</b>
+    </x-titled-passthrough></div>
+
+    <div id="rx-repeat"><x-repeat>
+        <em class="rx-repeat-kid">{count}</em>
+    </x-repeat></div>
+
+    <!-- users.map(u => <Tile key={u} title={u}><em>{u}{count}</em></Tile>) -->
+    <div id="rx-tiles">
+        <template pp-for="letter in letters">
+            <x-tile key="{letter}" title="{letter}">
+                <em class="rx-tile-body">{letter}{count}</em>
+            </x-tile>
+        </template>
+    </div>
+
+    <!-- <Each items={letters}>{(item, index) => <b>{index}:{item}{count}</b>}</Each> -->
+    <div id="rx-each"><x-each items="{letters}">
+        <template let="item, index"><b class="rx-each-kid">{index}:{item}{count}</b></template>
+    </x-each></div>
+
+    <!-- names.map(n => <div key={n}><Passthrough><Tile title={n}><em>{n}{count}</em></Tile></Passthrough></div>):
+         a row's children, passed on through two components, read the row. -->
+    <button type="button" id="rx-nested-reverse" onclick="setNames([...names].reverse())">reverse</button>
+    <div id="rx-nested">
+        <template pp-for="name in names">
+            <div key="{name}" class="rx-nested-row"><x-passthrough><x-tile title="{name}"><em class="rx-nested-kid">{name}{count}</em></x-tile></x-passthrough></div>
+        </template>
+    </div>
+
+    <script>
+        const letters = ["a", "b", "c"];
+        const [names, setNames] = pp.state(["x", "y"]);
+        const [count, setCount] = pp.state(0);
+    </script>
+</section>

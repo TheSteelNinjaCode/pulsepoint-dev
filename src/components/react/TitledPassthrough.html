@@ -1,0 +1,13 @@
+<!-- `<Frame><h3>{title}: {n}</h3>{children}</Frame>`: its own markup and the
+     page's children side by side, each in its own scope. -->
+<section class="rx-titled">
+    <x-frame>
+        <h3 class="rx-own">{title}:{n}</h3>
+        <button type="button" class="rx-own-inc" onclick="setN(n + 1)">+</button>
+        <slot />
+    </x-frame>
+    <script>
+        const title = pp.props.title;
+        const [n, setN] = pp.state(0);
+    </script>
+</section>

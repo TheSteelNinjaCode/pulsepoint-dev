@@ -1,0 +1,31 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "pp-live",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["run", "live"],
+      "port": 4180,
+      "autoPort": true
+    },
+    {
+      "name": "pp-live-strict",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["run", "live:strict"],
+      "port": 4181,
+      "autoPort": true
+    },
+    {
+      "name": "caspian-dev",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["--prefix", "C:\\xampp\\htdocs\\projects\\python\\create-caspian-app-framework", "run", "dev"],
+      "port": 5090
+    },
+    {
+      "name": "rahti-dev",
+      "runtimeExecutable": "cmd",
+      "runtimeArgs": ["/c", "cd /d C:\\xampp\\htdocs\\projects\\Rust\\rahti-framework\\rahti-dev && cargo run"],
+      "port": 3000
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+<!-- A modal: open state in the page, a native <dialog> in the component, and
+     children that keep reading the page's state while it is open.
+     Live tests: "/examples/modal" in public/live-tests.js. -->
+<section id="ex-modal">
+    <h1>Modal</h1>
+
+    <button type="button" id="ex-modal-open" onclick="setOpen(true)">Open ({count})</button>
+    <p id="ex-modal-state">{open ? "open" : "closed"}</p>
+
+    <x-modal title="Counter" open="{open}" on-close="{() => setOpen(false)}">
+        <p id="ex-modal-count">Count is {count}</p>
+        <button type="button" id="ex-modal-inc" onclick="setCount(count + 1)">+1</button>
+    </x-modal>
+
+    <script>
+        const [open, setOpen] = pp.state(false);
+        const [count, setCount] = pp.state(0);
+    </script>
+</section>

@@ -1,0 +1,8 @@
+<!-- A controlled field that rewrites what is typed: upper case, or digits
+     only. The caret stays where the typing left it. -->
+<span class="edge-filter">
+    <input class="edge-filter-input" value="{pp.props.value}" oninput="pp.props.onChange(clean(event.target.value))">
+    <script>
+        const clean = (typed) => (pp.props.filter === "digits" ? typed.replace(/\D/g, "") : typed.toUpperCase());
+    </script>
+</span>

@@ -1,0 +1,6 @@
+<!-- `items.map((item, i) => <li key={item}>{children(item, i)}</li>)`: a render prop. -->
+<ol class="rx-each">
+    <template pp-for="(item, i) in pp.props.items">
+        <li key="{item}"><slot item="{item}" index="{i}" /></li>
+    </template>
+</ol>

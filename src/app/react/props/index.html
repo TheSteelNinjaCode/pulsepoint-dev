@@ -1,0 +1,59 @@
+<!-- React props and callback props. Live tests: "/react/props" in public/live-tests.js. -->
+<section id="rx-props">
+    <h1>Props &amp; callbacks</h1>
+
+    <!-- pp.props in a script-less component, fed by lifted state. -->
+    <div id="rx-label"><x-label text="{word}"></x-label></div>
+    <div id="rx-field"><x-text-field value="{word}" on-change="{setWord}"></x-text-field></div>
+    <!-- A literal brace is a character reference: `<code>{"{word}"} is {word}</code>`. -->
+    <code id="rx-literal" title="&#123;word&#125;">&#123;word&#125; is {word}</code>
+    <!-- Escaped markup is a sample, its braces as written; `${…}` is text. -->
+    <code id="rx-sample">&lt;b&gt;{word}&lt;/b&gt; shows {word}, ${word} is text</code>
+    <!-- An array is its entries in order: `<output>{word.split(" ").map((w) => w.length)}</output>`. -->
+    <output id="rx-lengths" title="{word.split(' ')}">{word.split(" ").map((w) => "[" + w.length + "]")}</output>
+    <!-- The rest of a component's props spread on its root: `<span {...rest}>`. -->
+    <div id="rx-chip"><x-chip tone="warm" title="{word}" lang="{word.includes(' ') ? 'en' : null}"></x-chip></div>
+
+    <!-- A root handler reading the latest props: each click sends the next value. -->
+    <div id="rx-pick"><x-pick-button value="{picks + 1}" on-pick="{setPicks}"></x-pick-button></div>
+    <output id="rx-picks">{picks}</output>
+
+    <!-- Composition forwarding pp.props, and a three-level callback drill. -->
+    <div id="rx-primary"><x-primary-button label="Save" on-pick="{setSaved}"></x-primary-button></div>
+    <output id="rx-saved">{saved}</output>
+    <div id="rx-relay"><x-hit-relay value="hit" on-hit="{() => setHits(hits + 1)}"></x-hit-relay></div>
+    <output id="rx-hits">{hits}</output>
+
+    <div id="rx-scope"><x-scope-probe></x-scope-probe></div>
+
+    <!-- A component chosen by a value: `const Tag = big ? Label : ScopeProbe; <Tag text={word} />`. -->
+    <button type="button" id="rx-dynamic-swap" onclick="setChosen(chosen === 'Label' ? 'ScopeProbe' : 'Label')">swap</button>
+    <div id="rx-dynamic"><x-dynamic is="{chosen}" text="{word}"></x-dynamic></div>
+    <!-- `kinds.map((Tag) => <Tag text={word} />)`: each row chooses its component. -->
+    <button type="button" id="rx-dynamic-rows-flip" onclick="setKinds(kinds.map((kind, i) => i === 0 ? (kind === 'Label' ? 'ScopeProbe' : 'Label') : kind))">flip first</button>
+    <div id="rx-dynamic-rows"><template pp-for="kind in kinds"><x-dynamic is="{kind}" text="{word}"></x-dynamic></template></div>
+    <!-- A key outside a list: another one mounts the element afresh. -->
+    <div id="rx-keyed"><x-keyed id="{chosen}"></x-keyed></div>
+    <!-- `<Tile key={chosen} title={chosen} />`: a key on a component's own tag. -->
+    <div id="rx-keyed-tag"><p class="rx-keyed-tag-name">{chosen}</p><x-tile key="{chosen}" title="{chosen}"><em>{chosen}</em></x-tile></div>
+
+    <!-- An error boundary: a binding below that throws renders this page's fallback. -->
+    <div id="rx-boundary">
+        <p class="rx-boundary-status">{error ? "caught: " + error.message : "healthy"}</p>
+        <x-shout user="{shoutUser}"></x-shout>
+        <button type="button" id="rx-break" onclick="setShoutUser({ name: null })">break</button>
+        <button type="button" id="rx-recover" onclick="setShoutUser({ name: 'ada' }); resetError()">recover</button>
+    </div>
+
+    <script>
+        const secret = "page only";
+        const [word, setWord] = pp.state("hello");
+        const [picks, setPicks] = pp.state(0);
+        const [saved, setSaved] = pp.state("");
+        const [hits, setHits] = pp.state(0);
+        const [chosen, setChosen] = pp.state("Label");
+        const [kinds, setKinds] = pp.state(["Label", "Label"]);
+        const [error, resetError] = pp.errorBoundary();
+        const [shoutUser, setShoutUser] = pp.state({ name: "ada" });
+    </script>
+</section>

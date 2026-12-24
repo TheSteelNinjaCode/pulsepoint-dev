@@ -1,0 +1,19 @@
+<!-- A modal as the browser has one: a native <dialog>, opened with
+     showModal() from an effect on pp.props.open. The top layer gives it the
+     focus trap, Escape and the backdrop, with no node moved: its children
+     stay where they are written, and still update. Its button asks the page
+     to close it through pp.props.onClose(); a close the browser makes
+     (Escape) tells the page the same way, from the dialog's close event. -->
+<dialog class="ex-modal" pp-ref="dialog" onclose="pp.props.onClose()">
+    <h2 class="ex-modal-title">{pp.props.title}</h2>
+    <slot />
+    <button type="button" class="ex-modal-close" onclick="pp.props.onClose()">Close</button>
+    <script>
+        const dialog = pp.ref(null);
+        pp.effect(() => {
+            const box = dialog.current;
+            if (pp.props.open && !box.open) box.showModal();
+            if (!pp.props.open && box.open) box.close();
+        }, [pp.props.open]);
+    </script>
+</dialog>

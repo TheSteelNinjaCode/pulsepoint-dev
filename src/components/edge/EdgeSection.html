@@ -1,0 +1,8 @@
+<!-- Level 2: holds state of its own that a parent render must keep. -->
+<section class="edge-section">
+    <button type="button" class="edge-section-toggle" onclick="setOpen(!open)">{open ? "open" : "closed"}</button>
+    <x-edge-row value="{pp.props.count * 10}" open="{open}" on-bump="{pp.props.onBump}"></x-edge-row>
+    <script>
+        const [open, setOpen] = pp.state(true);
+    </script>
+</section>

@@ -1,0 +1,18 @@
+<!-- A tag is its file (ui/Card.html is <x-card>); an import comment only renames. -->
+<!-- import { Card as InfoCard } from "@/components/ui" -->
+<section id="about-page">
+    <h1>About</h1>
+    <!-- The card's children are authored here, so they read this page's scope. -->
+    <div id="about-card"><x-info-card heading="Slots" badge="{badgeLabel}">
+        <p id="about-message">{message}</p>
+        <button type="button" id="about-toggle" onclick="toggle()">toggle</button>
+    </x-info-card></div>
+    <script>
+        const [on, setOn] = pp.state(false);
+        const message = on ? "Owner scope: on" : "Owner scope: off";
+        const badgeLabel = "v2";
+        function toggle() {
+            setOn(!on);
+        }
+    </script>
+</section>

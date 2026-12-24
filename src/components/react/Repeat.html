@@ -1,0 +1,11 @@
+<!-- `rows.map(row => <li key={row}>{children}</li>)`: the children once per row. -->
+<ul class="rx-repeat">
+    <template pp-for="row in rows">
+        <li key="{row}">
+            <slot />
+        </li>
+    </template>
+    <script>
+        const rows = [1, 2, 3];
+    </script>
+</ul>

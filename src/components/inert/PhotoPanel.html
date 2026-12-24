@@ -1,0 +1,14 @@
+<section class="photo-panel">
+    <div hidden="{!open}">
+        <x-photo-form product="{editing}"></x-photo-form>
+    </div>
+    <button id="open" type="button" onclick="show()">open</button>
+    <script>
+        const [open, setOpen] = pp.state(false);
+        const [editing, setEditing] = pp.state(null);
+        function show() {
+            setEditing({ set: "/x.jpg 1x", src: "/x.jpg" });
+            setOpen(true);
+        }
+    </script>
+</section>

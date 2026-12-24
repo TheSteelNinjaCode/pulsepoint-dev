@@ -1,0 +1,93 @@
+<!-- What only a browser does, around components: the top layer (a modal in
+     a modal, a popover in it, an open modal in a row that moves), the caret
+     of a field that rewrites what is typed, a scrolled list, a <details> the
+     reader opened, frames in rows that move, and a selection.
+     Live tests: "/edge/browser" in public/live-tests.js. -->
+<section id="browser">
+    <h1>What only a browser does</h1>
+
+    <h2>A modal in a modal, and a popover in it</h2>
+    <div id="browser-modals">
+        <button type="button" id="browser-outer-open" onclick="setOuter(true)">open</button>
+        <x-edge-modal open="{outer}" on-close="{() => setOuter(false)}">
+            <p id="browser-outer-text">outer {count}</p>
+            <button type="button" id="browser-outer-inc" onclick="setCount(count + 1)">+</button>
+            <button type="button" id="browser-inner-open" onclick="setInner(true)">open inner</button>
+            <x-edge-modal open="{inner}" on-close="{() => setInner(false)}">
+                <p id="browser-inner-text">inner {count}</p>
+                <input id="browser-inner-field" value="{name}" oninput="setName(event.target.value)">
+                <button type="button" id="browser-inner-inc" onclick="setCount(count + 1)">+</button>
+                <button type="button" id="browser-tip-open" popovertarget="browser-tip">tip</button>
+                <div id="browser-tip" popover>
+                    <span id="browser-tip-text">tip {count}</span>
+                    <x-edge-counter-box></x-edge-counter-box>
+                </div>
+                <button type="button" id="browser-inner-close" onclick="setInner(false)">close inner</button>
+            </x-edge-modal>
+            <button type="button" id="browser-outer-close" onclick="setOuter(false)">close</button>
+        </x-edge-modal>
+    </div>
+
+    <h2>An open modal in a row that moves</h2>
+    <div id="browser-rows">
+        <template pp-for="row in rows">
+            <div key="{row}" class="browser-row">
+                <button type="button" class="browser-row-open" onclick="setOpenRow(row)">open {row}</button>
+                <x-edge-modal open="{openRow === row}" on-close="{() => setOpenRow('')}">
+                    <p class="browser-row-in">in {row}</p>
+                    <button type="button" class="browser-row-flip" onclick="setRows([...rows].reverse())">flip</button>
+                    <button type="button" class="browser-row-close" onclick="setOpenRow('')">close</button>
+                </x-edge-modal>
+            </div>
+        </template>
+    </div>
+
+    <h2>A field that rewrites what is typed</h2>
+    <div id="browser-caret">
+        <span id="browser-upper"><x-edge-filter-field value="{code}" on-change="{(next) => setCode(next)}"></x-edge-filter-field></span>
+        <span id="browser-digits"><x-edge-filter-field filter="digits" value="{pin}" on-change="{(next) => setPin(next)}"></x-edge-filter-field></span>
+        <span id="browser-code">{code}/{pin}</span>
+    </div>
+
+    <h2>A scrolled list</h2>
+    <div id="browser-list">
+        <button type="button" id="browser-list-add" onclick="setItems([...items, 'item ' + items.length])">add</button>
+        <button type="button" id="browser-list-drop" onclick="setItems(items.slice(0, -1))">drop</button>
+        <ul id="browser-scroll" style="height: 120px; overflow: auto; overflow-anchor: none">
+            <template pp-for="item in items">
+                <li key="{item}" class="browser-item">{item} ({count})</li>
+            </template>
+        </ul>
+    </div>
+
+    <h2>A details the reader opened, and a selection</h2>
+    <div id="browser-native">
+        <button type="button" id="browser-inc" onclick="setCount(count + 1)">{count}</button>
+        <details id="browser-details">
+            <summary id="browser-summary">more</summary>
+            <p id="browser-detail">detail {count}</p>
+        </details>
+        <p id="browser-select">select me</p>
+    </div>
+
+    <h2>Frames in rows that move</h2>
+    <div id="browser-frames">
+        <button type="button" id="browser-frames-flip" onclick="setFrames([...frames].reverse())">flip</button>
+        <template pp-for="frame in frames">
+            <iframe key="{frame}" class="browser-frame" title="{frame}" src="about:blank" width="60" height="30"></iframe>
+        </template>
+    </div>
+
+    <script>
+        const [count, setCount] = pp.state(1);
+        const [outer, setOuter] = pp.state(false);
+        const [inner, setInner] = pp.state(false);
+        const [name, setName] = pp.state("Ada");
+        const [rows, setRows] = pp.state(["a", "b", "c"]);
+        const [openRow, setOpenRow] = pp.state("");
+        const [code, setCode] = pp.state("ABCD");
+        const [pin, setPin] = pp.state("1234");
+        const [items, setItems] = pp.state(Array.from({ length: 40 }, (_, index) => "item " + index));
+        const [frames, setFrames] = pp.state(["one", "two", "three"]);
+    </script>
+</section>

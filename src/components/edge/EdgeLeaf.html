@@ -1,0 +1,13 @@
+<!-- Level 4: own state, and a callback that reaches the page four levels up. -->
+<p class="edge-leaf">
+    <span class="edge-leaf-value">{pp.props.value}</span>
+    <span class="edge-leaf-own">{own}</span>
+    <button type="button" class="edge-leaf-own-inc" onclick="setOwn(own + 1)">own</button>
+    <button type="button" class="edge-leaf-bump" onclick="pp.props.onBump(5)">bump</button>
+    <script>
+        const [own, setOwn] = pp.state(0);
+        pp.effect(() => {
+            window.edgeMounts = (window.edgeMounts ?? 0) + 1;
+        }, []);
+    </script>
+</p>

@@ -1,0 +1,7 @@
+<!-- Fragment component: two rows of a table body. -->
+<tr class="rows-first"><td class="rows-label">{who}:{count}</td><td>first</td></tr>
+<tr><td><button type="button" class="rows-inc" onclick="setCount(count + 1)">+</button></td><td>second</td></tr>
+<script>
+    const who = "Rows";
+    const [count, setCount] = pp.state(0);
+</script>

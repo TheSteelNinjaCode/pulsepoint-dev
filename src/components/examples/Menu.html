@@ -1,0 +1,21 @@
+<!-- A menu as the browser has one: a `popover` list its button toggles
+     (popovertarget). The top layer shows it over the page, and a click
+     outside or Escape closes it, with no node moved and no state of its own.
+     Picking an item closes it and tells the page through pp.props.onPick. -->
+<div class="ex-menu">
+    <button type="button" class="ex-menu-button" popovertarget="{listId}">{pp.props.label}</button>
+    <ul class="ex-menu-list" id="{listId}" popover pp-ref="list">
+        <template pp-for="item in items">
+            <li key="{item}"><button type="button" class="ex-menu-item" onclick="pick(item)">{item}</button></li>
+        </template>
+    </ul>
+    <script>
+        const listId = pp.id();
+        const items = pp.props.items ?? [];
+        const list = pp.ref(null);
+        function pick(item) {
+            list.current.hidePopover();
+            pp.props.onPick(item);
+        }
+    </script>
+</div>

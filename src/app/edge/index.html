@@ -1,0 +1,103 @@
+<!-- Edge cases of a growing tree: props that change at the top of a five-level
+     chain, state in the middle and at the leaves, keyed rows that hold
+     components and inputs, a component that writes itself, children shown
+     only sometimes, an error boundary, controls inside a native <dialog>, and
+     children passed on into a form inside a <dialog> two components down.
+     Live tests: "/edge" in public/live-tests.js. -->
+<section id="edge">
+    <h1>Edge cases</h1>
+
+    <h2>A five-level chain</h2>
+    <div id="edge-chain">
+        <button type="button" id="edge-inc" onclick="setCount(count + 1)">{count}</button>
+        <button type="button" id="edge-title" onclick="setTitle(title + '!')">title</button>
+        <x-edge-shell title="{title}" count="{count}" on-bump="{(by) => setCount(count + by)}"></x-edge-shell>
+    </div>
+
+    <h2>Keyed rows that hold components</h2>
+    <div id="edge-cards">
+        <button type="button" id="edge-cards-reverse" onclick="setItems([...items].reverse())">reverse</button>
+        <button type="button" id="edge-cards-drop" onclick="setItems(items.filter((x, i) => i !== 1))">drop second</button>
+        <button type="button" id="edge-cards-add" onclick="setItems([{ id: 'n' + items.length, name: 'New' }, ...items])">add first</button>
+        <button type="button" id="edge-cards-reset" onclick="setItems(startItems)">reset</button>
+        <ul>
+            <template pp-for="item in items">
+                <x-edge-card key="{item.id}" item="{item}"></x-edge-card>
+            </template>
+        </ul>
+    </div>
+
+    <h2>A component that writes itself</h2>
+    <div id="edge-tree">
+        <button type="button" id="edge-tree-grow" onclick="setTree(grow(tree))">grow</button>
+        <ul><x-edge-tree-node node="{tree}"></x-edge-tree-node></ul>
+    </div>
+
+    <h2>Children shown only sometimes</h2>
+    <div id="edge-fold">
+        <x-edge-fold>
+            <p class="edge-fold-text">count {count}</p>
+            <x-edge-counter-box></x-edge-counter-box>
+        </x-edge-fold>
+    </div>
+
+    <h2>An error deep in the tree</h2>
+    <div id="edge-errors">
+        <button type="button" id="edge-break" onclick="setData(null)">break</button>
+        <button type="button" id="edge-fix" onclick="setData({ value: 2 })">fix</button>
+        <x-edge-guard><x-edge-bomb data="{data}"></x-edge-bomb></x-edge-guard>
+    </div>
+
+    <h2>Controls inside a dialog</h2>
+    <div id="edge-dialog">
+        <button type="button" id="edge-open" onclick="setOpen(true)">open</button>
+        <p id="edge-summary">{name || "nobody"} wears {size}</p>
+        <x-edge-modal open="{open}" on-close="{() => setOpen(false)}">
+            <form method="dialog">
+                <x-edge-name-field label="Name" value="{name}" on-change="{(v) => setName(v.slice(0, 8))}"></x-edge-name-field>
+                <x-edge-size-pick value="{size}" sizes="{sizes}" on-change="{(v) => setSize(v)}"></x-edge-size-pick>
+                <button type="button" id="edge-more-sizes" onclick="setSizes([...sizes, 'xl'])">more sizes</button>
+                <button id="edge-close">close</button>
+            </form>
+        </x-edge-modal>
+    </div>
+
+    <h2>Children passed on into a dialog's form</h2>
+    <div id="edge-sheet">
+        <button type="button" id="edge-sheet-open" onclick="setSheet(true)">open sheet</button>
+        <p id="edge-sheet-summary">{nick || "no nick"}</p>
+        <x-edge-sheet title="Nick" open="{sheet}" on-close="{() => setSheet(false)}">
+            <x-edge-name-field label="Nick" value="{nick}" on-change="{(v) => setNick(v)}"></x-edge-name-field>
+            <x-edge-counter-box></x-edge-counter-box>
+        </x-edge-sheet>
+    </div>
+
+    <script>
+        const [count, setCount] = pp.state(1);
+        const [title, setTitle] = pp.state("Deep");
+
+        const startItems = [
+            { id: "a", name: "Ada" },
+            { id: "b", name: "Bob" },
+            { id: "c", name: "Cy" },
+        ];
+        const [items, setItems] = pp.state(startItems);
+
+        const make = (name, depth) => ({ name, children: depth ? [make(name + ".0", depth - 1), make(name + ".1", depth - 1)] : [] });
+        const [tree, setTree] = pp.state(make("r", 3));
+        function grow(node) {
+            if (!node.children.length) return { ...node, children: [{ name: node.name + ".n", children: [] }] };
+            return { ...node, children: node.children.map(grow) };
+        }
+
+        const [data, setData] = pp.state({ value: 1 });
+
+        const [open, setOpen] = pp.state(false);
+        const [name, setName] = pp.state("");
+        const [size, setSize] = pp.state("m");
+        const [sizes, setSizes] = pp.state(["s", "m", "l"]);
+
+        const [sheet, setSheet] = pp.state(false);
+        const [nick, setNick] = pp.state("");
+    </script>
+</section>

@@ -1,0 +1,21 @@
+<!-- Root layout: wraps every page under src/app. The page renders at <slot />. -->
+<div class="app-shell">
+    <nav id="app-nav">
+        <a id="nav-home" href="/">Home</a>
+        <a id="nav-about" href="/about">About</a>
+        <a id="nav-user" href="/users/42">User 42</a>
+        <a id="nav-inert" href="/inert-urls">Inert URLs</a>
+        <a id="nav-my-test" href="/my-test">My test</a>
+        <a href="/web-components">Web Components</a>
+        <a href="/native">Native counters</a>
+        <a id="nav-rx-props" href="/react/props">Props</a>
+        <a id="nav-rx-children" href="/react/children">Children</a>
+        <a id="nav-rx-lists" href="/react/lists">Lists</a>
+        <a id="nav-rx-context" href="/react/context">Context</a>
+        <a id="nav-fragments" href="/fragments">Fragments</a>
+        <a id="nav-examples" href="/examples">Examples</a>
+    </nav>
+    <div id="app-page">
+        <slot />
+    </div>
+</div>

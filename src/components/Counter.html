@@ -1,0 +1,9 @@
+<div class="counter">
+    <span class="counter-label">{label}</span>
+    <output class="counter-value">{count}</output>
+    <button type="button" class="counter-inc" onclick="setCount(count + 1)">+1</button>
+    <script>
+        const label = pp.props.label || "Count";
+        const [count, setCount] = pp.state(Number(pp.props.start ?? 0));
+    </script>
+</div>

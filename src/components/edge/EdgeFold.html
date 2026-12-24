@@ -1,0 +1,10 @@
+<!-- Shows the children it was passed only while open: a <slot> in a loop row. -->
+<div class="edge-fold">
+    <button type="button" class="edge-fold-toggle" onclick="setOpen(!open)">{open ? "hide" : "show"}</button>
+    <template pp-for="x in open ? [1] : []">
+        <div key="body" class="edge-fold-body"><slot /></div>
+    </template>
+    <script>
+        const [open, setOpen] = pp.state(false);
+    </script>
+</div>

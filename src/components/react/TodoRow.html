@@ -1,0 +1,10 @@
+<!-- A keyed row with state of its own and a remove callback from the parent. -->
+<li class="rx-todo">
+    <span class="rx-todo-label">{pp.props.label}</span>
+    <b class="rx-todo-n">{n}</b>
+    <button type="button" class="rx-todo-inc" onclick="setN(n + 1)">+</button>
+    <button type="button" class="rx-todo-rm" onclick="pp.props.onRemove()">x</button>
+    <script>
+        const [n, setN] = pp.state(0);
+    </script>
+</li>

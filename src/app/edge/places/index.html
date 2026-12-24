@@ -1,0 +1,73 @@
+<!-- Children in every place: a <slot /> that is a loop's row, rows under a
+     <tbody>, shapes handed to a component's <svg>, a named slot filled by a
+     loop, and a form reset around controlled fields.
+     Live tests: "/edge/places" in public/live-tests.js. -->
+<section id="places">
+    <h1>Children in every place</h1>
+
+    <h2>Children with nothing around them</h2>
+    <div id="places-show">
+        <button type="button" id="places-inc" onclick="setCount(count + 1)">{count}</button>
+        <x-edge-show>
+            <p class="places-text">count {count}</p>
+            <x-edge-counter-box></x-edge-counter-box>
+        </x-edge-show>
+    </div>
+
+    <h2>Rows under a tbody</h2>
+    <div id="places-rows">
+        <button type="button" id="places-rows-toggle" onclick="setShown(!shown)">{shown ? "hide" : "show"}</button>
+        <x-edge-rows-body shown="{shown}">
+            <tr class="places-row"><td class="places-cell">one</td><td class="places-cell">{count}</td></tr>
+            <tr class="places-row"><td class="places-cell">two</td><td class="places-cell">{count * 2}</td></tr>
+        </x-edge-rows-body>
+    </div>
+
+    <h2>Shapes handed to a chart</h2>
+    <div id="places-chart">
+        <button type="button" id="places-point" onclick="setPoints([...points, points.length * 20 + 10])">add point</button>
+        <x-edge-chart>
+            <template pp-for="p in points">
+                <circle key="{p}" class="places-dot" cx="{p}" cy="10" r="4" onclick="setPicked(p)"></circle>
+            </template>
+            <span slot="caption" id="places-picked">picked {picked}</span>
+        </x-edge-chart>
+    </div>
+
+    <h2>A named slot filled by a loop</h2>
+    <div id="places-bar">
+        <button type="button" id="places-action" onclick="setActions([...actions, 'new' + actions.length])">add action</button>
+        <x-edge-bar>
+            Bar
+            <template slot="actions" pp-for="action in actions">
+                <button type="button" key="{action}" class="places-act" onclick="setPicked(action)">{action}</button>
+            </template>
+        </x-edge-bar>
+    </div>
+
+    <h2>A form reset, and a change the handler refuses</h2>
+    <form id="places-form">
+        <input id="places-name" name="name" value="{name}" oninput="setName(event.target.value)">
+        <input id="places-free" name="free" value="start">
+        <input id="places-locked" type="checkbox" name="locked" checked="{locked}" onchange="keepLocked()">
+        <select id="places-size" name="size" value="{size}" onchange="keepSize()">
+            <option value="s">S</option>
+            <option value="m">M</option>
+        </select>
+        <button type="reset" id="places-reset">reset</button>
+    </form>
+
+    <script>
+        const [count, setCount] = pp.state(1);
+        const [shown, setShown] = pp.state(true);
+        const [points, setPoints] = pp.state([10, 30]);
+        const [picked, setPicked] = pp.state("nothing");
+        const [actions, setActions] = pp.state(["save", "close"]);
+        const [name, setName] = pp.state("Ada");
+        const [locked] = pp.state(true);
+        const [size] = pp.state("m");
+        // Handlers that take nothing: the controls show their state again.
+        function keepLocked() {}
+        function keepSize() {}
+    </script>
+</section>

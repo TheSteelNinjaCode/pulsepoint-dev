@@ -1,0 +1,8 @@
+<div class="preview-image">
+    <img id="main" srcset="{preview ? '' : item.imageSrcSet}" src="{preview ? preview : blank}" sizes="96px" alt="">
+    <script>
+        const blank = "/blank.gif";
+        const item = { imageSrcSet: "/a.jpg 320w, /b.jpg 640w" };
+        const [preview, setPreview] = pp.state("");
+    </script>
+</div>

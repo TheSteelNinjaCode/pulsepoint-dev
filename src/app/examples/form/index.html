@@ -1,0 +1,60 @@
+<!-- A validated form: controlled fields, errors derived from the values, and a
+     submit handler. Live tests: "/examples/form" in public/live-tests.js. -->
+<section id="ex-form">
+    <h1>Sign-up form</h1>
+
+    <form id="ex-form-form" onsubmit="submit(event)" novalidate>
+        <div id="ex-form-name">
+            <x-field label="Name" value="{form.name}" error="{errors.name}" submitted="{submitted}"
+                     on-change="{(value) => setForm({ ...form, name: value })}"></x-field>
+        </div>
+        <div id="ex-form-email">
+            <x-field label="Email" value="{form.email}" error="{errors.email}" submitted="{submitted}"
+                     on-change="{(value) => setForm({ ...form, email: value })}"></x-field>
+        </div>
+        <label id="ex-form-plan">Plan
+            <select value="{form.plan}" onchange="setForm({ ...form, plan: event.target.value })">
+                <template pp-for="plan in plans"><option key="{plan}" value="{plan}">{plan}</option></template>
+            </select>
+        </label>
+        <label id="ex-form-bio">About you
+            <textarea oninput="setForm({ ...form, bio: event.target.value })">{form.bio}</textarea>
+        </label>
+        <button type="submit" id="ex-form-submit">Sign up</button>
+        <button type="button" id="ex-form-reset" onclick="reset()">Reset</button>
+    </form>
+
+    <p id="ex-form-status">{status}</p>
+
+    <h2>Seats</h2>
+    <form id="ex-form-seats">
+        <label id="ex-form-seats-label">Seats <x-quantity name="seats" start="{1}" min="{1}"></x-quantity></label>
+        <button type="reset" id="ex-form-seats-reset">Reset seats</button>
+    </form>
+
+    <script>
+        const plans = ["Free", "Team", "Business"];
+        const empty = { name: "", email: "", plan: "Team", bio: "" };
+        const [form, setForm] = pp.state(empty);
+        const [submitted, setSubmitted] = pp.state(false);
+        const [saved, setSaved] = pp.state(null);
+
+        const errors = {
+            name: form.name.trim().length < 2 ? "Enter at least two letters" : "",
+            email: /^\S+@\S+\.\S+$/.test(form.email) ? "" : "Enter an email address",
+        };
+        const valid = !errors.name && !errors.email;
+        const status = saved ? `Welcome, ${saved.name} <${saved.email}> (${saved.plan})` : valid ? "Ready" : "Incomplete";
+
+        function submit(event) {
+            event.preventDefault();
+            setSubmitted(true);
+            if (valid) setSaved({ ...form });
+        }
+        function reset() {
+            setForm(empty);
+            setSubmitted(false);
+            setSaved(null);
+        }
+    </script>
+</section>

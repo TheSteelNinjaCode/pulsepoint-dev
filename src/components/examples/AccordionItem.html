@@ -1,0 +1,11 @@
+<!-- A section that opens and closes. Open or closed is its own state; what it
+     shows when open is whatever its tag passes, still owned by the page. -->
+<section class="ex-acc">
+    <button type="button" class="ex-acc-head" aria-expanded="{open ? 'true' : 'false'}" onclick="setOpen(!open)">
+        {pp.props.title}
+    </button>
+    <div class="ex-acc-body" hidden="{!open}"><slot /></div>
+    <script>
+        const [open, setOpen] = pp.state(pp.props.open ?? false);
+    </script>
+</section>

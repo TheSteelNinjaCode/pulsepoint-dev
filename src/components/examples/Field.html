@@ -1,0 +1,13 @@
+<!-- A labelled, controlled input. The value and its error come from the parent;
+     whether the user has left the field yet is the field's own state, so an
+     error shows only once they have. -->
+<label class="ex-field">
+    <span class="ex-field-label">{pp.props.label}</span>
+    <input type="text" class="ex-field-input" value="{pp.props.value}"
+           oninput="pp.props.onChange(event.target.value)" onblur="setTouched(true)" />
+    <small class="ex-field-error" hidden="{!showError}">{pp.props.error}</small>
+    <script>
+        const [touched, setTouched] = pp.state(false);
+        const showError = (touched || pp.props.submitted) && !!pp.props.error;
+    </script>
+</label>

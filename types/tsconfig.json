@@ -1,0 +1,19 @@
+{
+  // Checks the generated declarations as a consumer sees them: every .d.ts is
+  // compiled (skipLibCheck off) and __tests__/ exercises the public API against
+  // them. Run via `npm run typecheck`; regenerate first with `npm run types`.
+  "compilerOptions": {
+    "target": "ESNext",
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "lib": ["ESNext", "DOM", "DOM.Iterable"],
+    "types": [],
+    "strict": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "isolatedModules": true,
+    "skipLibCheck": false,
+    "noEmit": true
+  },
+  "include": ["**/*.d.ts", "__tests__/**/*.ts"]
+}

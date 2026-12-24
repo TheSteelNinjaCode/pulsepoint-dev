@@ -1,0 +1,36 @@
+<section id="fragments-page">
+    <h1>Fragments</h1>
+    <p>Page count: <span id="fragments-count">{count}</span></p>
+    <button type="button" id="fragments-up" onclick="setCount(count + 1)">page +1</button>
+    <button type="button" id="fragments-more" onclick="setRows([...rows, rows.length + 1])">add row</button>
+
+    <table id="fragments-table" border="1">
+        <thead>
+            <tr><th id="fragments-head-a">Label</th><th id="fragments-head-b">Action</th></tr>
+        </thead>
+        <tbody id="fragments-single">
+            <tr id="fragments-row"><x-table-cells></x-table-cells></tr>
+        </tbody>
+        <tbody id="fragments-rows">
+            <x-table-rows></x-table-rows>
+        </tbody>
+        <tbody id="fragments-loop">
+            <template pp-for="row in rows">
+                <tr key="{row}" class="loop-row"><x-table-cells></x-table-cells></tr>
+            </template>
+        </tbody>
+    </table>
+
+    <svg id="fragments-svg" width="120" height="40" viewBox="0 0 120 40">
+        <x-svg-shapes></x-svg-shapes>
+    </svg>
+
+    <svg id="fragments-dots" width="120" height="12" viewBox="0 0 120 12">
+        <template pp-for="row in rows"><circle key="{row}" class="dot" cx="{row * 10}" cy="6" r="{row === rows.length ? 5 : 3}"></circle></template>
+    </svg>
+
+    <script>
+        const [count, setCount] = pp.state(0);
+        const [rows, setRows] = pp.state([1, 2]);
+    </script>
+</section>

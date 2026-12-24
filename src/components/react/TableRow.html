@@ -1,0 +1,9 @@
+<!-- A <tr> component: its script sits in table structure, where the parser
+     allows no text. -->
+<tr class="rx-tr">
+    <td class="rx-tr-name">{pp.props.name}</td>
+    <td><button type="button" class="rx-tr-toggle" onclick="setOn(!on)">{on ? "on" : "off"}</button></td>
+    <script>
+        const [on, setOn] = pp.state(false);
+    </script>
+</tr>

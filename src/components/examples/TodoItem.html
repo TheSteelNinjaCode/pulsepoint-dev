@@ -1,0 +1,20 @@
+<!-- One todo. Whether it is being edited, and the draft text, are its own
+     state; the text and the done flag are its parent's, changed through
+     callback props. -->
+<li class="ex-todo">
+    <input type="checkbox" class="ex-todo-done" checked="{pp.props.done}" onchange="pp.props.onToggle()" />
+    <span class="ex-todo-text" hidden="{editing}">{pp.props.text}</span>
+    <input type="text" class="ex-todo-edit" hidden="{!editing}" value="{draft}" oninput="setDraft(event.target.value)" />
+    <button type="button" class="ex-todo-mode" onclick="toggleEdit()">{editing ? "save" : "edit"}</button>
+    <button type="button" class="ex-todo-remove" onclick="pp.props.onRemove()">remove</button>
+    <script>
+        const [editing, setEditing] = pp.state(false);
+        const [draft, setDraft] = pp.state(pp.props.text);
+
+        function toggleEdit() {
+            if (editing) pp.props.onRename(draft);
+            else setDraft(pp.props.text);
+            setEditing(!editing);
+        }
+    </script>
+</li>

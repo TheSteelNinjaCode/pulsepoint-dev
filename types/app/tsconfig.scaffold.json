@@ -1,0 +1,19 @@
+{
+  // The settings a scaffolded application's own jsconfig.json starts from:
+  // strict, with a list's element possibly missing, and a caught value open. The checks in
+  // this folder have to hold here as well as under `strict`.
+  "compilerOptions": {
+    "allowJs": true,
+    "checkJs": true,
+    "noEmit": true,
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "useUnknownInCatchVariables": false,
+    "target": "es2022",
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "lib": ["es2022", "dom", "dom.iterable"],
+    "types": []
+  },
+  "files": ["../../dist/pp.d.ts", "module.check.js", "block.check.js"]
+}

@@ -1,0 +1,42 @@
+<!-- React context and refs. Live tests: "/react/context" in public/live-tests.js. -->
+<section id="rx-context">
+    <h1>Context &amp; refs</h1>
+
+    <button type="button" id="rx-theme-toggle" onclick="setTheme(theme === 'dark' ? 'light' : 'dark')">toggle theme</button>
+    <globalThis.RxTheme.Provider value="{theme}">
+        <!-- A consumer passed as children of a component under the provider. -->
+        <x-frame>
+            <div id="rx-theme-outer"><x-theme-label></x-theme-label></div>
+        </x-frame>
+        <!-- The nearest provider wins. -->
+        <globalThis.RxTheme.Provider value="{'inner-' + theme}">
+            <div id="rx-theme-inner"><x-theme-label></x-theme-label></div>
+        </globalThis.RxTheme.Provider>
+    </globalThis.RxTheme.Provider>
+
+    <globalThis.RxStore.Provider value="{store}">
+        <div><div id="rx-store-count"><x-store-count></x-store-count></div></div>
+        <div><div id="rx-store-inc"><x-store-increment></x-store-increment></div></div>
+    </globalThis.RxStore.Provider>
+
+    <!-- Each row holds a provider of its own, which moves with the row. -->
+    <ul id="rx-theme-rows"><template pp-for="row in rows"><li key="{row}"><globalThis.RxTheme.Provider value="{row + '-' + theme}"><x-theme-label></x-theme-label></globalThis.RxTheme.Provider></li></template></ul>
+    <!-- Or each row is a provider: the row is what it holds. -->
+    <ul id="rx-theme-top-rows"><template pp-for="row in rows"><globalThis.RxTheme.Provider value="{row + '-top-' + theme}"><li key="{row}"><x-theme-label></x-theme-label></li></globalThis.RxTheme.Provider></template></ul>
+    <button type="button" id="rx-rows-reverse" onclick="setRows([...rows].reverse())">reverse</button>
+
+    <div id="rx-handle"><x-counter-handle api="{api}"></x-counter-handle></div>
+    <button type="button" id="rx-handle-reset" onclick="api.current.reset()">reset</button>
+
+    <script>
+        // Context objects shared across component files live on globalThis.
+        globalThis.RxTheme ??= pp.createContext("none");
+        globalThis.RxStore ??= pp.createContext(null);
+
+        const [theme, setTheme] = pp.state("dark");
+        const [rows, setRows] = pp.state(["a", "b"]);
+        const [count, setCount] = pp.state(0);
+        const store = pp.memo(() => ({ count, increment: () => setCount((c) => c + 1) }), [count]);
+        const api = pp.ref(null);
+    </script>
+</section>

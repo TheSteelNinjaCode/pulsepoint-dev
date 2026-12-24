@@ -1,0 +1,6 @@
+<!-- A table whose rows are its children, shown only while the prop says so. -->
+<table class="edge-rows">
+    <tbody>
+        <template pp-for="x in pp.props.shown ? [1] : []"><slot /></template>
+    </tbody>
+</table>

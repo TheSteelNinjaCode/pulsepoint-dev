@@ -1,0 +1,52 @@
+<!-- A todo list: a controlled form, a keyed list of components, derived values.
+     Live tests: "/examples/todo" in public/live-tests.js. -->
+<section id="ex-todo">
+    <h1>Todo list</h1>
+
+    <form id="ex-todo-form" onsubmit="add(event)">
+        <input type="text" id="ex-todo-new" value="{text}" oninput="setText(event.target.value)" placeholder="What needs doing?" />
+        <button type="submit" id="ex-todo-add" disabled="{text.trim() === ''}">Add</button>
+    </form>
+
+    <p>
+        <button type="button" id="ex-todo-show-all" onclick="setFilter('all')">all</button>
+        <button type="button" id="ex-todo-show-open" onclick="setFilter('open')">open</button>
+        <button type="button" id="ex-todo-show-done" onclick="setFilter('done')">done</button>
+        <b id="ex-todo-filter">{filter}</b>
+    </p>
+
+    <ul id="ex-todo-list">
+        <template pp-for="todo in visible">
+            <x-todo-item key="{todo.id}" text="{todo.text}" done="{todo.done}"
+                         on-toggle="{() => toggle(todo.id)}"
+                         on-rename="{(next) => rename(todo.id, next)}"
+                         on-remove="{() => remove(todo.id)}"></x-todo-item>
+        </template>
+    </ul>
+
+    <p id="ex-todo-left"><b>{left}</b> of {todos.length} left</p>
+
+    <script>
+        const [todos, setTodos] = pp.state([
+            { id: 1, text: "Write the component", done: true },
+            { id: 2, text: "Pass it props", done: false },
+            { id: 3, text: "Ship it", done: false },
+        ]);
+        const [text, setText] = pp.state("");
+        const [filter, setFilter] = pp.state("all");
+        const nextId = pp.ref(4);
+
+        const visible = todos.filter((todo) => filter === "all" || (filter === "done") === todo.done);
+        const left = todos.filter((todo) => !todo.done).length;
+
+        function add(event) {
+            event.preventDefault();
+            if (text.trim() === "") return;
+            setTodos([...todos, { id: nextId.current++, text: text.trim(), done: false }]);
+            setText("");
+        }
+        const toggle = (id) => setTodos(todos.map((todo) => (todo.id === id ? { ...todo, done: !todo.done } : todo)));
+        const rename = (id, next) => setTodos(todos.map((todo) => (todo.id === id ? { ...todo, text: next } : todo)));
+        const remove = (id) => setTodos(todos.filter((todo) => todo.id !== id));
+    </script>
+</section>

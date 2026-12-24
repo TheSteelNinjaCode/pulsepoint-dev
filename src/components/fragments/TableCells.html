@@ -1,0 +1,7 @@
+<!-- Fragment component: the cells of a row, with state of their own. -->
+<td class="cells-label">{who}:{count}</td>
+<td><button type="button" class="cells-inc" onclick="setCount(count + 1)">+</button></td>
+<script>
+    const who = "Cell";
+    const [count, setCount] = pp.state(0);
+</script>

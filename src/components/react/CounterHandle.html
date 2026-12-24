@@ -1,0 +1,9 @@
+<!-- useImperativeHandle(props.api, () => ({ reset })) -->
+<div class="rx-handle">
+    <b class="rx-handle-value">{n}</b>
+    <button type="button" class="rx-handle-inc" onclick="setN(n + 1)">+</button>
+    <script>
+        const [n, setN] = pp.state(5);
+        pp.imperativeHandle(pp.props.api, () => ({ reset: () => setN(0) }), []);
+    </script>
+</div>
