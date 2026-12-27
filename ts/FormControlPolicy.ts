@@ -72,6 +72,84 @@ export function isValueEditingControl(element: HTMLElement): boolean {
   );
 }
 
+/** A checkbox, a radio or a `<select>`: one gesture on it is several events. */
+export type ChoiceControl = HTMLInputElement | HTMLSelectElement;
+
+export function isChoiceControl(target: EventTarget | null): target is ChoiceControl {
+  return (
+    target instanceof HTMLSelectElement ||
+    (target instanceof HTMLInputElement && (target.type === "checkbox" || target.type === "radio"))
+  );
+}
+
+/** The choice controls a gesture is still changing, each with that gesture. */
+const held = new Map<Element, object>();
+/** What was to be written on a held control, or on a radio of its group. */
+const waiting = new Map<ChoiceControl, unknown>();
+/** The windows whose `change` events end a gesture; see `holdControl`. */
+const settledBy = new WeakSet<Window>();
+
+/**
+ * Leave a choice control as the user put it until every handler of the
+ * gesture has read it. The browser changes the control first and then fires
+ * `click`, `input` and `change` in one task, and runs microtasks between
+ * any two handlers when the gesture is a real one: a render there, or a
+ * restore, would put the old state back before the `change` handler reads
+ * the new one. The gesture ends once `change` has reached the window, or
+ * with the task when there is none (a refused click) or it was stopped.
+ */
+export function holdControl(control: ChoiceControl): void {
+  if (held.has(control)) return;
+  const gesture = {};
+  held.set(control, gesture);
+  const view = control.ownerDocument.defaultView;
+  if (view !== null && !settledBy.has(view)) {
+    settledBy.add(view);
+    view.addEventListener("change", ({ target }) => {
+      if (!isChoiceControl(target)) return;
+      const ending = held.get(target);
+      if (ending) queueMicrotask(() => releaseControl(target, ending));
+    });
+  }
+  setTimeout(() => releaseControl(control, gesture));
+}
+
+/** The gesture is over: write what waited, and show what the bindings say. */
+function releaseControl(control: ChoiceControl, gesture: object): void {
+  if (held.get(control) !== gesture) return;
+  held.delete(control);
+  const writes = Array.from(waiting).filter(([element]) => !isHeld(element));
+  for (const [element] of writes) waiting.delete(element);
+  for (const [element, value] of writes) {
+    if (element instanceof HTMLSelectElement) applyControlledSelectValue(element, value);
+    else if (!value) applyControlledChecked(element, false);
+  }
+  // Unchecked first: checking one radio is what unchecks the rest.
+  for (const [element, value] of writes) {
+    if (value && element instanceof HTMLInputElement) applyControlledChecked(element, true);
+  }
+  restoreBoundControl(control);
+}
+
+/** Whether a gesture is changing this control, or another radio of its group. */
+function isHeld(control: Element): boolean {
+  if (held.size === 0) return false;
+  if (held.has(control)) return true;
+  if (!(control instanceof HTMLInputElement) || control.type !== "radio" || control.name === "") return false;
+  for (const other of held.keys()) {
+    if (
+      other instanceof HTMLInputElement &&
+      other.type === "radio" &&
+      other.name === control.name &&
+      other.form === control.form &&
+      other.getRootNode() === control.getRootNode()
+    ) {
+      return true;
+    }
+  }
+  return false;
+}
+
 /**
  * Select what `value` names in a controlled `<select>`: one option by its
  * value, or, in a `multiple` select, every option whose value is in the array.
@@ -83,6 +161,10 @@ export function applyControlledSelectValue(
   select: HTMLSelectElement,
   value: any,
 ): void {
+  if (isHeld(select)) {
+    waiting.set(select, value);
+    return;
+  }
   if (select.multiple) {
     const nextValues = new Set(
       value == null
@@ -140,6 +222,10 @@ export function applyControlledChecked(
   input: HTMLInputElement,
   nextChecked: boolean,
 ): void {
+  if (isHeld(input)) {
+    waiting.set(input, nextChecked);
+    return;
+  }
   if (input.checked !== nextChecked) {
     input.checked = nextChecked;
   }
@@ -210,8 +296,9 @@ const boundSelects = new WeakMap<Element, unknown>();
 /**
  * After a change has settled, the control it was made in shows its
  * binding's value again if it shows something else: its text, its checked
- * state or its selected options. Called for the control an `input`,
- * `change` or `click` came from, whichever element's handler heard it.
+ * state or its selected options. Called for the control an `input` or
+ * `change` came from, whichever element's handler heard it, and for a
+ * choice control when its gesture ends (`holdControl`).
  */
 export function restoreBoundControl(control: Element): void {
   // A text field its own handler is following restores itself, once the

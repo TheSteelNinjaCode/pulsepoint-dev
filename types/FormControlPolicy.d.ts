@@ -8,6 +8,19 @@ export declare function supportsTextSelection(element: HTMLElement): element is 
  */
 export declare function controlledInputValueDiffers(input: HTMLInputElement, nextValue: string): boolean;
 export declare function isValueEditingControl(element: HTMLElement): boolean;
+/** A checkbox, a radio or a `<select>`: one gesture on it is several events. */
+export type ChoiceControl = HTMLInputElement | HTMLSelectElement;
+export declare function isChoiceControl(target: EventTarget | null): target is ChoiceControl;
+/**
+ * Leave a choice control as the user put it until every handler of the
+ * gesture has read it. The browser changes the control first and then fires
+ * `click`, `input` and `change` in one task, and runs microtasks between
+ * any two handlers when the gesture is a real one: a render there, or a
+ * restore, would put the old state back before the `change` handler reads
+ * the new one. The gesture ends once `change` has reached the window, or
+ * with the task when there is none (a refused click) or it was stopped.
+ */
+export declare function holdControl(control: ChoiceControl): void;
 /**
  * Select what `value` names in a controlled `<select>`: one option by its
  * value, or, in a `multiple` select, every option whose value is in the array.
@@ -56,8 +69,9 @@ export declare function restoreBoundValue(element: Element): void;
 /**
  * After a change has settled, the control it was made in shows its
  * binding's value again if it shows something else: its text, its checked
- * state or its selected options. Called for the control an `input`,
- * `change` or `click` came from, whichever element's handler heard it.
+ * state or its selected options. Called for the control an `input` or
+ * `change` came from, whichever element's handler heard it, and for a
+ * choice control when its gesture ends (`holdControl`).
  */
 export declare function restoreBoundControl(control: Element): void;
 /**

@@ -14,6 +14,8 @@ import { resolveHandler, type HandlerFunction } from "./ClientCode.js";
 import {
   isDateLikeInput,
   isValueEditingControl,
+  holdControl,
+  isChoiceControl,
   restoreBoundControl,
   restoreBoundValue,
 } from "./FormControlPolicy.js";
@@ -174,6 +176,18 @@ export class EventManager {
               element,
               nativeEventName,
             );
+            // The control the event came from, whichever element's handler
+            // this is. A checkbox, a radio or a select stays as the user put
+            // it until the last event of the gesture has been heard. A click
+            // changes a checkbox and a radio, and nothing else.
+            const edited = e.target;
+            if (
+              isChoiceControl(edited) &&
+              (nativeEventName === "change" || nativeEventName === "input" ||
+                (nativeEventName === "click" && edited instanceof HTMLInputElement))
+            ) {
+              holdControl(edited);
+            }
             // A discrete event (submit, click, keydown, ...) must read the state
             // every earlier edit produced, as in React. Input renders deferred to
             // the next frame are committed first, so a fill + Enter or an autofill
@@ -229,17 +243,15 @@ export class EventManager {
               this.executeHandler(preparedHandler, e, element);
             });
 
-            const edited = e.target;
             if (
               !shouldPreserveNativeEdit &&
-              (edited instanceof HTMLInputElement || edited instanceof HTMLSelectElement || edited instanceof HTMLTextAreaElement) &&
-              (nativeEventName === "change" || nativeEventName === "input" ||
-                // A click changes a checkbox and a radio, and nothing else.
-                (nativeEventName === "click" && edited instanceof HTMLInputElement && (edited.type === "checkbox" || edited.type === "radio")))
+              !isChoiceControl(edited) &&
+              (edited instanceof HTMLInputElement || edited instanceof HTMLTextAreaElement) &&
+              (nativeEventName === "change" || nativeEventName === "input")
             ) {
-              // The change has settled: the control it came from shows its
+              // The change has settled: the field it came from shows its
               // binding's value again if no handler took it, whether the
-              // handler is the control's own or one around it (a form's).
+              // handler is the field's own or one around it (a form's).
               queueMicrotask(() => restoreBoundControl(edited));
             }
 
